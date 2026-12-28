@@ -943,6 +943,52 @@ table.car-tab {
   white-space: normal;
 }
 
+/* KRAJ POD MIASTEM */
+
+.country {
+  font-size: 12px;
+  font-weight: normal;
+  color: #73818b;
+  margin-top: 2px;
+}
+
+/* PRZYPIETE KOLUMNY: DATA BIEGU I MIASTO */
+
+th.pin1,
+th.pin2,
+td.date,
+td.city {
+  position: sticky;
+  z-index: 2;
+}
+
+th.pin1,
+td.date {
+  left: 0;
+}
+
+th.pin2,
+td.city {
+  left: var(--c1w, 110px);
+  box-shadow: 3px 0 5px -2px rgba(20,43,59,.18);
+}
+
+th.pin1,
+th.pin2 {
+  z-index: 6;
+  background: #eaf0f3;
+}
+
+td.date,
+td.city {
+  background: white;
+}
+
+tbody tr:hover > td.date,
+tbody tr:hover > td.city {
+  background: #f7fafb;
+}
+
 /* TELEFONY */
 
 @media (max-width: 600px) {
@@ -991,9 +1037,8 @@ table.car-tab {
       <!-- GLOWNE NAGLOWKI -->
 
       <tr>
-        <th rowspan="2">Data biegu</th>
-        <th rowspan="2">Miasto</th>
-        <th rowspan="2">Kraj</th>
+        <th rowspan="2" class="pin1">Data biegu</th>
+        <th rowspan="2" class="pin2">Miasto</th>
         <th rowspan="2">Link</th>
         <th rowspan="2">Zapis</th>
 
@@ -1031,9 +1076,9 @@ table.car-tab {
       <tr>
         <td class="date">18.04.2027</td>
 
-        <td class="city">Braszów</td>
-
-        <td>Rumunia</td>
+        <td class="city">Braszów
+          <div class="country">Rumunia</div>
+        </td>
 
         <td class="link">
           <a href="https://brasov.21k.ro/" target="_blank" rel="noopener noreferrer">
@@ -1128,7 +1173,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-car1" class="det car">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Auto 1 – Expedicar</div>
           <table class="hotel-tab car-tab">
@@ -1139,7 +1184,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-car2" class="det car">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Auto 2 – Expedicar</div>
           <table class="hotel-tab car-tab">
@@ -1150,7 +1195,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-car3" class="det car">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Auto 3 – Expedicar</div>
           <table class="hotel-tab car-tab">
@@ -1161,7 +1206,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-car4" class="det car">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Auto 4 – Expedicar</div>
           <table class="hotel-tab car-tab">
@@ -1172,7 +1217,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-map" class="det">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Mapa całej wycieczki <span class="badge plan">plan</span></div>
           <svg class="static-map" viewBox="0 0 648 600" role="img" aria-label="Mapa trasy wycieczki po Rumunii">
@@ -1199,7 +1244,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-d1" class="det">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Dzień 1 – 14.04 (śr): Przelot, odbiór aut i nocleg w Bukareszcie <span class="badge ok">potwierdzone</span></div>
           <table class="tl">
@@ -1229,7 +1274,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-d2" class="det">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Dzień 2 – 15.04 (czw): Bukareszt → Sybin <span class="badge plan">plan</span></div>
           <table class="tl">
@@ -1261,7 +1306,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-d3" class="det">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Dzień 3 – 16.04 (pt): Alba Iulia i Sighișoara <span class="badge plan">plan</span></div>
           <table class="tl">
@@ -1293,7 +1338,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-d4" class="det">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Dzień 4 – 17.04 (sob): Zamek Bran i zwiedzanie Braszowa <span class="badge plan">plan</span></div>
           <table class="tl">
@@ -1328,7 +1373,7 @@ table.car-tab {
         </td>
       </tr>
       <tr id="brasov-d5" class="det">
-        <td colspan="14">
+        <td colspan="13">
           <div class="det-in">
           <div class="dh">Braszów · Dzień 5 – 18.04 (ndz): Półmaraton, Zamek Peleș i powrót <span class="badge plan">plan</span></div>
           <table class="tl">
@@ -1353,9 +1398,9 @@ table.car-tab {
       <tr>
         <td class="date">02.05.2027</td>
 
-        <td class="city">Dublin</td>
-
-        <td>Irlandia</td>
+        <td class="city">Dublin
+          <div class="country">Irlandia</div>
+        </td>
 
         <td class="link">
           <a href="https://dublincityhalfmarathon.ie/" target="_blank" rel="noopener noreferrer">
@@ -1383,9 +1428,9 @@ table.car-tab {
       <tr>
         <td class="date">17.07.2027</td>
 
-        <td class="city">Aberdeen</td>
-
-        <td>Szkocja</td>
+        <td class="city">Aberdeen
+          <div class="country">Szkocja</div>
+        </td>
 
         <td class="link">
           <a href="https://aberdeenmarathon.org/" target="_blank" rel="noopener noreferrer">
@@ -1413,9 +1458,9 @@ table.car-tab {
       <tr>
         <td class="date">26.09.2027</td>
 
-        <td class="city">Tbilisi</td>
-
-        <td>Gruzja</td>
+        <td class="city">Tbilisi
+          <div class="country">Gruzja</div>
+        </td>
 
         <td class="link">
           <a href="https://www.tbilisimarathon.ge/en" target="_blank" rel="noopener noreferrer">
@@ -1443,9 +1488,9 @@ table.car-tab {
       <tr>
         <td class="date">07.11.2027</td>
 
-        <td class="city">Turyn</td>
-
-        <td>Włochy</td>
+        <td class="city">Turyn
+          <div class="country">Włochy</div>
+        </td>
 
         <td class="link">
           <a href="https://www.fiatorinocitymarathon.it/en-gb/city-half-marathon" target="_blank" rel="noopener noreferrer">
@@ -1480,6 +1525,8 @@ table.car-tab {
 function fitDet() {
   var w = document.querySelector('.table-wrap');
   if (w) document.documentElement.style.setProperty('--wrapw', (w.clientWidth - 60) + 'px');
+  var c1 = document.querySelector('th.pin1');
+  if (c1) document.documentElement.style.setProperty('--c1w', c1.getBoundingClientRect().width + 'px');
 }
 fitDet();
 window.addEventListener('resize', fitDet);
