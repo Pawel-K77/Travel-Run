@@ -1,11 +1,479 @@
-
 <!DOCTYPE html>
-<html lang="pl">
-<head>
-<meta charset="UTF-8">
+<html lang="pl"><head>
+<meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: clamp(888px, 50vw, 1200px) !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #db9200 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Travel & Run 2027</title>
+<title>Travel &amp; Run 2027</title>
 
 <style>
 * {
@@ -151,6 +619,14 @@ td.vacation {
   white-space: nowrap;
 }
 
+/* SZCZEGOLY LOTU */
+
+.flight {
+  margin-top: 4px;
+  color: #73818b;
+  font-size: 12px;
+}
+
 /* LINKI */
 
 a {
@@ -178,6 +654,270 @@ a:hover {
 .pending {
   color: #9ba5ab;
   font-size: 18px;
+}
+
+/* PLAN WYJAZDU - PRZYCISKI DNI */
+
+td.plan {
+  min-width: 210px;
+  white-space: nowrap;
+}
+
+.btns button {
+  display: block;
+  width: 100%;
+  margin: 0 0 4px;
+  padding: 5px 8px;
+  border: 1px solid #20583b;
+  background: white;
+  color: #20583b;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+}
+
+.btns button:hover {
+  background: #dcebe1;
+}
+
+.btns button.on {
+  background: #20583b;
+  color: white;
+}
+
+tr.det {
+  display: none;
+}
+
+tr.det.show {
+  display: table-row;
+}
+
+tr.det > td {
+  background: #f7fafb;
+  border-left: 4px solid #20583b;
+  padding: 12px 18px;
+}
+
+.dh {
+  font-weight: bold;
+  color: #20583b;
+  margin-bottom: 6px;
+}
+
+tr.det ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.7;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.badge.ok {
+  background: #dff3e5;
+  color: #218348;
+}
+
+.badge.plan {
+  background: #e3eef6;
+  color: #26749b;
+}
+
+.badge.prop {
+  background: #fff4d6;
+  color: #8a5a00;
+}
+
+/* MAPA WYCIECZKI */
+
+.btns button.map-btn {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.static-map {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #dfe6e9;
+  margin: 6px 0 10px;
+  font-family: Arial, sans-serif;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 12px;
+}
+
+.map-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.map-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #73818b;
+}
+
+
+/* NOCLEG - PRZYCISK I SZCZEGOLY */
+
+.hotel-btn {
+  margin-top: 10px;
+  padding: 5px 12px;
+  border: 1px solid #26749b;
+  background: white;
+  color: #26749b;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hotel-btn:hover {
+  background: #e3eef6;
+}
+
+.hotel-btn.on {
+  background: #26749b;
+  color: white;
+}
+
+.hotel {
+  display: none;
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid #dfe6e9;
+  border-left: 4px solid #26749b;
+  border-radius: 6px;
+  max-width: 560px;
+}
+
+.hotel.show {
+  display: block;
+}
+
+.hotel-head {
+  font-weight: bold;
+  color: #26749b;
+  margin-bottom: 6px;
+}
+
+table.hotel-tab {
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
+}
+
+table.hotel-tab th {
+  background: none;
+  text-align: left;
+  font-weight: normal;
+  color: #73818b;
+  padding: 3px 12px 3px 0;
+  white-space: nowrap;
+  width: 1%;
+}
+
+table.hotel-tab td {
+  padding: 3px 0;
+  border-bottom: 1px solid #eef2f4;
+}
+
+.badge.test {
+  background: #fde8e8;
+  color: #b42318;
+}
+
+/* HARMONOGRAM DNIA */
+
+table.tl {
+  min-width: 0;
+  width: 100%;
+  max-width: 900px;
+  font-size: 13px;
+  margin: 4px 0 2px;
+}
+
+table.tl th {
+  background: none;
+  color: #73818b;
+  font-weight: normal;
+  text-align: left;
+  padding: 3px 10px 3px 0;
+  border-bottom: 1px solid #dfe6e9;
+}
+
+table.tl td {
+  padding: 5px 10px 5px 0;
+  border-bottom: 1px solid #eef2f4;
+  vertical-align: top;
+}
+
+table.tl td.t-h {
+  font-weight: bold;
+  white-space: nowrap;
+  width: 70px;
+}
+
+table.tl td.t-i {
+  width: 22px;
+}
+
+table.tl td.t-d {
+  color: #73818b;
+  white-space: nowrap;
+}
+
+table.tl tr.t-drive td {
+  color: #26749b;
+}
+
+/* AUTA */
+
+.car-btns {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 3px;
+}
+
+.car-btns button {
+  width: auto;
+  margin: 0;
+  padding: 2px 6px;
+  font-size: 10px;
+  border-radius: 4px;
+}
+
+table.car-tab {
+  max-width: 560px;
+}
+
+/* DZIECI */
+
+.kid {
+  color: #1f6fd1;
 }
 
 /* TELEFONY */
@@ -238,12 +978,12 @@ a:hover {
           Uczestnicy
         </th>
 
-        <th colspan="3" class="group">
+        <th colspan="4" class="group">
           Transport
         </th>
 
         <th rowspan="2">Urlop</th>
-        <th rowspan="2">Do zwiedzenia</th>
+        <th rowspan="2">Plan wyjazdu</th>
       </tr>
 
       <!-- PODNAGLOWKI -->
@@ -256,6 +996,7 @@ a:hover {
         <th>Wyjazd</th>
         <th>Przyjazd</th>
         <th>Pojazd</th>
+        <th>Transport lokalny</th>
       </tr>
 
     </thead>
@@ -272,9 +1013,7 @@ a:hover {
         <td>Rumunia</td>
 
         <td class="link">
-          <a href="https://brasov.21k.ro/"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a href="https://brasov.21k.ro/" target="_blank" rel="noopener noreferrer">
             Strona biegu ↗
           </a>
         </td>
@@ -285,13 +1024,13 @@ a:hover {
 
         <td class="number">12</td>
 
-        <td class="number">6</td>
+        <td class="number"><span class="kid">6</span></td>
 
         <td class="team">
 
           <div class="team-group">
             <strong>Geszprychowie:</strong>
-            Marek, Paulina, Blanka, Janek
+            Marek, Paulina, <span class="kid">Blanka</span>, <span class="kid">Janek</span>
           </div>
 
           <div class="team-group">
@@ -301,7 +1040,7 @@ a:hover {
 
           <div class="team-group">
             <strong>Kozielscy 1:</strong>
-            Paweł, Joanna, Wiktor
+            Paweł, Joanna, <span class="kid">Wiktor</span>
           </div>
 
           <div class="team-group">
@@ -311,12 +1050,12 @@ a:hover {
 
           <div class="team-group">
             <strong>Sobotta:</strong>
-            Ania, Hania
+            Ania, <span class="kid">Hania</span>
           </div>
 
           <div class="team-group">
             <strong>Sułkowscy:</strong>
-            Darek, Sylwia, Marysia, Hania
+            Darek, Sylwia, <span class="kid">Marysia</span>, <span class="kid">Hania</span>
           </div>
 
           <div class="team-group">
@@ -326,17 +1065,243 @@ a:hover {
 
         </td>
 
-        <td class="transport">14.04 (środa)</td>
+        <td class="transport">14.04 (środa)
+          <div class="flight">WAW 18:40 → BBU 21:30</div>
+          <div class="flight">Długość lotu: 1 h 50 min</div>
+        </td>
 
-        <td class="transport">18.04 (niedziela)</td>
+        <td class="transport">18.04 (niedziela)
+          <div class="flight">BBU 22:05 → WAW 22:55</div>
+          <div class="flight">Długość lotu: 1 h 50 min</div>
+        </td>
 
-        <td class="transport">Samolot WizzAir</td>
+        <td class="transport">Samolot WizzAir
+          <div class="flight">W6 1481 / W6 1482</div>
+        </td>
 
-        <td class="vacation">3 dni</td>
+        <td class="transport">Wypożyczalnia <strong>Expedicar</strong>
+          <div class="flight">4 samochody</div>
+          <div class="flight">Odbiór 14.04 i zwrot 18.04: lotnisko Băneasa (BBU)</div>
+          <div class="flight"><a href="https://expedicar.ro/en/" target="_blank" rel="noopener noreferrer">expedicar.ro ↗</a></div>
+          <div class="btns car-btns">
+            <button type="button" onclick="tg('brasov-car1',this)">🚗 Auto 1 · Marek</button>
+            <button type="button" onclick="tg('brasov-car2',this)">🚗 Auto 2 · Paweł</button>
+            <button type="button" onclick="tg('brasov-car3',this)">🚗 Auto 3 · Artur</button>
+            <button type="button" onclick="tg('brasov-car4',this)">🚗 Auto 4 · Darek</button>
+          </div>
+        </td>
 
-        <td>
-          Zamek Bran, Timișoara,
-          Sibiu, Alba Iulia
+        <td class="vacation">2 dni</td>
+
+        <td class="plan">
+          <div class="btns">
+            <button type="button" class="map-btn" onclick="tg('brasov-map',this)">🗺 Mapa wycieczki</button>
+            <button type="button" onclick="tg('brasov-d1',this)">Dzień 1 · 14.04 (śr)</button>
+            <button type="button" onclick="tg('brasov-d2',this)">Dzień 2 · 15.04 (czw)</button>
+            <button type="button" onclick="tg('brasov-d3',this)">Dzień 3 · 16.04 (pt)</button>
+            <button type="button" onclick="tg('brasov-d4',this)">Dzień 4 · 17.04 (sob)</button>
+            <button type="button" onclick="tg('brasov-d5',this)">Dzień 5 · 18.04 (ndz)</button>
+          </div>
+        </td>
+      </tr>
+      <tr id="brasov-car1" class="det car">
+        <td colspan="14">
+          <div class="dh">Braszów · Auto 1 – Expedicar</div>
+          <table class="hotel-tab car-tab">
+            <tbody><tr><th>Kierowca</th><td><strong>Marek</strong></td></tr>
+            <tr><th>Pasażerowie</th><td>Paulina, Blanka, Janek</td></tr>
+          </tbody></table>
+        </td>
+      </tr>
+      <tr id="brasov-car2" class="det car">
+        <td colspan="14">
+          <div class="dh">Braszów · Auto 2 – Expedicar</div>
+          <table class="hotel-tab car-tab">
+            <tbody><tr><th>Kierowca</th><td><strong>Paweł</strong></td></tr>
+            <tr><th>Pasażerowie</th><td>Joanna, Wiktor, Ania, Hania</td></tr>
+          </tbody></table>
+        </td>
+      </tr>
+      <tr id="brasov-car3" class="det car">
+        <td colspan="14">
+          <div class="dh">Braszów · Auto 3 – Expedicar</div>
+          <table class="hotel-tab car-tab">
+            <tbody><tr><th>Kierowca</th><td><strong>Artur</strong></td></tr>
+            <tr><th>Pasażerowie</th><td>Mariusz, Agnieszka, Krzysiek, Ewelina</td></tr>
+          </tbody></table>
+        </td>
+      </tr>
+      <tr id="brasov-car4" class="det car">
+        <td colspan="14">
+          <div class="dh">Braszów · Auto 4 – Expedicar</div>
+          <table class="hotel-tab car-tab">
+            <tbody><tr><th>Kierowca</th><td><strong>Darek</strong></td></tr>
+            <tr><th>Pasażerowie</th><td>Sylwia, Marysia, Hania</td></tr>
+          </tbody></table>
+        </td>
+      </tr>
+      <tr id="brasov-map" class="det">
+        <td colspan="14">
+          <div class="dh">Braszów · Mapa całej wycieczki <span class="badge plan">plan</span></div>
+          <svg class="static-map" viewBox="0 0 648 600" role="img" aria-label="Mapa trasy wycieczki po Rumunii">
+            <rect width="648" height="600" fill="#eef3f5"></rect>
+            <polygon points="40.9,-270.0 126.8,-276.0 183.2,-266.0 324.1,-226.0 380.5,-260.0 563.7,-332.0 662.4,-220.0 746.9,-110.0 789.2,40.0 789.2,220.0 859.7,270.0 993.5,288.0 986.5,360.0 852.6,484.0 842.7,572.0 746.9,524.0 662.4,494.0 493.2,540.0 338.2,580.0 197.3,570.0 98.6,550.0 46.5,522.0 -14.1,480.0 8.5,394.0 -84.6,410.0 -169.1,364.0 -225.5,280.0 -324.1,160.0 -329.8,96.0 -197.3,40.0 -126.8,-80.0 -84.6,-180.0 0.0,-230.0" fill="#f6faf6" stroke="#9bb5a6" stroke-width="1.5"></polygon>
+            <path d="M 0.0,310.0 L 98.6,250.0 L 197.3,230.0 L 295.9,210.0 L 394.6,234.0 L 465.1,200.0 L 521.4,150.0 L 493.2,40.0 L 465.1,0.0" fill="none" stroke="#d6e4d9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path>
+            <text x="225.5" y="284.0" font-size="12" fill="#8aa597" font-style="italic">Karpaty</text>
+            <text x="394.6" y="584.0" font-size="11" fill="#9ba5ab" letter-spacing="2">BUŁGARIA</text>
+            <text x="56.4" y="30.0" font-size="14" fill="#b4c4ba" letter-spacing="4">RUMUNIA</text>
+            <polyline points="493.2,426.0 218.4,160.0" fill="none" stroke="#20583b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="218.4,160.0 136.7,106.0 310.0,76.0" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="310.0,76.0 390.4,218.0 421.4,192.0" fill="none" stroke="#8a5a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="421.4,192.0 414.3,248.0 493.2,426.0" fill="none" stroke="#6d2e8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><circle cx="355.8" cy="293.0" r="11" fill="#20583b" stroke="white" stroke-width="2"></circle><text x="355.8" y="297.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">2</text><circle cx="177.55" cy="133.0" r="11" fill="#c0392b" stroke="white" stroke-width="2"></circle><text x="177.55" y="137.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">3</text><circle cx="350.2" cy="147.0" r="11" fill="#8a5a00" stroke="white" stroke-width="2"></circle><text x="350.2" y="151.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">4</text><circle cx="417.85" cy="220.0" r="11" fill="#6d2e8a" stroke="white" stroke-width="2"></circle><text x="417.85" y="224.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">5</text>
+            <circle cx="493.2" cy="426.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="505.2" y="430.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Bukareszt / lotnisko BBU 🛏</text><circle cx="218.4" cy="160.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="206.4" y="164.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Sybin 🛏</text><circle cx="136.7" cy="106.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="124.69999999999999" y="110.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Alba Iulia</text><circle cx="310.0" cy="76.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="322.0" y="80.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Sighișoara 🛏</text><circle cx="390.4" cy="218.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="378.4" y="222.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Zamek Bran</text><circle cx="421.4" cy="192.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="433.4" y="196.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Braszów 🛏</text><circle cx="414.3" cy="248.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="426.3" y="252.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Zamek Peleș (Sinaia)</text>
+          </svg>
+          <div class="map-legend">
+            <span><i style="background:#20583b"></i>Dzień 2 · Bukareszt → Sybin</span>
+            <span><i style="background:#c0392b"></i>Dzień 3 · Sybin → Alba Iulia → Sighișoara</span>
+            <span><i style="background:#8a5a00"></i>Dzień 4 · Sighișoara → Bran → Braszów (zwiedzanie)</span>
+            <span><i style="background:#6d2e8a"></i>Dzień 5 · Braszów → Peleș → lotnisko BBU</span>
+            <span>🛏 nocleg</span>
+          </div>
+          <div class="map-note">
+            <a href="https://www.google.com/maps/dir/Baneasa+Airport,+Bucharest/Piata+Mare,+Sibiu/Alba+Carolina+Citadel,+Alba+Iulia/Sighisoara/Bran+Castle/Piata+Sfatului,+Brasov/Peles+Castle,+Sinaia/Baneasa+Airport,+Bucharest" target="_blank" rel="noopener noreferrer">Otwórz trasę w Google Maps ↗</a>
+          </div>
+        </td>
+      </tr>
+      <tr id="brasov-d1" class="det">
+        <td colspan="14">
+          <div class="dh">Braszów · Dzień 1 – 14.04 (śr): Przelot, odbiór aut i nocleg w Bukareszcie <span class="badge ok">potwierdzone</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-x"><td class="t-h">18:40</td><td class="t-i">✈</td><td>Wylot WAW → BBU · WizzAir W6 1481</td><td class="t-d">1 h 50 min</td></tr>
+            <tr class="t-x"><td class="t-h">21:30</td><td class="t-i">✈</td><td>Przylot na lotnisko Bukareszt Băneasa (czas lokalny)</td><td class="t-d"></td></tr>
+            <tr class="t-drive"><td class="t-h">21:45</td><td class="t-i">🚗</td><td>Odbiór 4 aut Expedicar na lotnisku Băneasa (odbiór wieczorem potwierdzić z wypożyczalnią)</td><td class="t-d">ok. 45 min</td></tr>
+            <tr class="t-drive"><td class="t-h">22:30</td><td class="t-i">🚗</td><td>Przejazd do hotelu w Bukareszcie</td><td class="t-d">ok. 30 min</td></tr>
+            <tr class="t-x"><td class="t-h">ok. 23:00</td><td class="t-i">🛏</td><td>Zameldowanie, nocleg w Bukareszcie</td><td class="t-d"></td></tr>
+          </tbody></table>
+          <button type="button" class="hotel-btn" onclick="tgH('hotel-d1',this)">🛏 Nocleg – Bukareszt</button>
+          <div id="hotel-d1" class="hotel">
+            <div class="hotel-head">Hotel testowy – Bukareszt <span class="badge test">dane testowe</span></div>
+            <table class="hotel-tab">
+              <tbody><tr><th>Noc</th><td>14→15.04 (śr–czw)</td></tr>
+              <tr><th>Adres</th><td>ul. Przykładowa 1, Bukareszt</td></tr>
+              <tr><th>Zameldowanie / wymeldowanie</th><td>od 15:00 / do 11:00</td></tr>
+              <tr><th>Pokoje</th><td>do uzupełnienia</td></tr>
+              <tr><th>Śniadanie</th><td>w cenie (test)</td></tr>
+              <tr><th>Parking</th><td>dla 4 samochodów (test)</td></tr>
+              <tr><th>Cena</th><td>ok. 250 zł/os (test)</td></tr>
+              <tr><th>Bezpłatne odwołanie</th><td>do 01.04.2027 (test)</td></tr>
+              <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
+            </tbody></table>
+          </div>
+        </td>
+      </tr>
+      <tr id="brasov-d2" class="det">
+        <td colspan="14">
+          <div class="dh">Braszów · Dzień 2 – 15.04 (czw): Bukareszt → Sybin <span class="badge plan">plan</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-drive"><td class="t-h">9:00</td><td class="t-i">🚗</td><td>Wyjazd z Bukaresztu (A1 Pitești, dolina Oltu)</td><td class="t-d">ok. 200 km · ok. 2 h 45 min</td></tr>
+            <tr class="t-x"><td class="t-h">11:45</td><td class="t-i">📍</td><td>Monaster Cozia – krótki postój i kawa</td><td class="t-d">ok. 45 min</td></tr>
+            <tr class="t-drive"><td class="t-h">12:30</td><td class="t-i">🚗</td><td>Cozia → Sybin</td><td class="t-d">ok. 80 km · ok. 1 h 20 min</td></tr>
+            <tr class="t-x"><td class="t-h">13:50</td><td class="t-i">🍽</td><td>Zameldowanie i obiad</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">15:00</td><td class="t-i">📍</td><td>Sybin: Rynek Duży, Wieża Rady (punkt widokowy), Rynek Mały, Most Kłamców</td><td class="t-d">ok. 2 h</td></tr>
+            <tr class="t-x"><td class="t-h">17:00</td><td class="t-i">📍</td><td>Katedra ewangelicka (wejście na wieżę), mury miejskie przy ul. Cetății</td><td class="t-d">ok. 1 h 30 min</td></tr>
+            <tr class="t-x"><td class="t-h">19:00</td><td class="t-i">🍽</td><td>Kolacja, nocleg w Sybinie</td><td class="t-d"></td></tr>
+          </tbody></table>
+          <button type="button" class="hotel-btn" onclick="tgH('hotel-d2',this)">🛏 Nocleg – Sybin</button>
+          <div id="hotel-d2" class="hotel">
+            <div class="hotel-head">Hotel testowy – Sybin <span class="badge test">dane testowe</span></div>
+            <table class="hotel-tab">
+              <tbody><tr><th>Noc</th><td>15→16.04 (czw–pt)</td></tr>
+              <tr><th>Adres</th><td>ul. Przykładowa 1, Sybin</td></tr>
+              <tr><th>Zameldowanie / wymeldowanie</th><td>od 15:00 / do 11:00</td></tr>
+              <tr><th>Pokoje</th><td>do uzupełnienia</td></tr>
+              <tr><th>Śniadanie</th><td>w cenie (test)</td></tr>
+              <tr><th>Parking</th><td>dla 4 samochodów (test)</td></tr>
+              <tr><th>Cena</th><td>ok. 220 zł/os (test)</td></tr>
+              <tr><th>Bezpłatne odwołanie</th><td>do 01.04.2027 (test)</td></tr>
+              <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
+            </tbody></table>
+          </div>
+        </td>
+      </tr>
+      <tr id="brasov-d3" class="det">
+        <td colspan="14">
+          <div class="dh">Braszów · Dzień 3 – 16.04 (pt): Alba Iulia i Sighișoara <span class="badge plan">plan</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-drive"><td class="t-h">9:00</td><td class="t-i">🚗</td><td>Sybin → Alba Iulia (A1)</td><td class="t-d">ok. 75 km · ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">10:00</td><td class="t-i">📍</td><td>Twierdza Alba Carolina: Brama III, katedra św. Michała, katedra Zjednoczenia, Muzeum Zjednoczenia</td><td class="t-d">ok. 2 h 30 min</td></tr>
+            <tr class="t-x"><td class="t-h">12:30</td><td class="t-i">🍽</td><td>Obiad w Alba Iulia</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-drive"><td class="t-h">13:30</td><td class="t-i">🚗</td><td>Alba Iulia → Sighișoara</td><td class="t-d">ok. 125 km · ok. 2 h</td></tr>
+            <tr class="t-x"><td class="t-h">15:30</td><td class="t-i">🛏</td><td>Zameldowanie w Sighișoarze</td><td class="t-d">ok. 30 min</td></tr>
+            <tr class="t-x"><td class="t-h">16:00</td><td class="t-i">📍</td><td>Cytadela: Wieża Zegarowa (muzeum i taras), kryte Schody Szkolne, Kościół na Wzgórzu, dom Vlada Drakuli</td><td class="t-d">ok. 3 h</td></tr>
+            <tr class="t-x"><td class="t-h">19:00</td><td class="t-i">🍽</td><td>Kolacja, nocleg w Sighișoarze</td><td class="t-d"></td></tr>
+          </tbody></table>
+          <button type="button" class="hotel-btn" onclick="tgH('hotel-d3',this)">🛏 Nocleg – Sighișoara</button>
+          <div id="hotel-d3" class="hotel">
+            <div class="hotel-head">Hotel testowy – Sighișoara <span class="badge test">dane testowe</span></div>
+            <table class="hotel-tab">
+              <tbody><tr><th>Noc</th><td>16→17.04 (pt–sob)</td></tr>
+              <tr><th>Adres</th><td>ul. Przykładowa 1, Sighișoara</td></tr>
+              <tr><th>Zameldowanie / wymeldowanie</th><td>od 15:00 / do 11:00</td></tr>
+              <tr><th>Pokoje</th><td>do uzupełnienia</td></tr>
+              <tr><th>Śniadanie</th><td>w cenie (test)</td></tr>
+              <tr><th>Parking</th><td>dla 4 samochodów (test)</td></tr>
+              <tr><th>Cena</th><td>ok. 200 zł/os (test)</td></tr>
+              <tr><th>Bezpłatne odwołanie</th><td>do 01.04.2027 (test)</td></tr>
+              <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
+            </tbody></table>
+          </div>
+        </td>
+      </tr>
+      <tr id="brasov-d4" class="det">
+        <td colspan="14">
+          <div class="dh">Braszów · Dzień 4 – 17.04 (sob): Zamek Bran i zwiedzanie Braszowa <span class="badge plan">plan</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-drive"><td class="t-h">9:00</td><td class="t-i">🚗</td><td>Sighișoara → Rupea</td><td class="t-d">ok. 55 km · ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">10:00</td><td class="t-i">📍</td><td>Twierdza Rupea – postój po drodze (opcjonalnie)</td><td class="t-d">ok. 45 min</td></tr>
+            <tr class="t-drive"><td class="t-h">10:45</td><td class="t-i">🚗</td><td>Rupea → Bran (przez Braszów)</td><td class="t-d">ok. 90 km · ok. 1 h 45 min</td></tr>
+            <tr class="t-x"><td class="t-h">12:30</td><td class="t-i">🍽</td><td>Obiad w Bran</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">13:30</td><td class="t-i">📍</td><td>Zamek Bran</td><td class="t-d">ok. 1 h 45 min</td></tr>
+            <tr class="t-drive"><td class="t-h">15:15</td><td class="t-i">🚗</td><td>Bran → Braszów</td><td class="t-d">ok. 30 km · ok. 40 min</td></tr>
+            <tr class="t-x"><td class="t-h">16:00</td><td class="t-i">🛏</td><td>Zameldowanie w Braszowie</td><td class="t-d">ok. 30 min</td></tr>
+            <tr class="t-x"><td class="t-h">16:30</td><td class="t-i">🏃</td><td>Odbiór pakietów startowych (godziny biura zawodów do sprawdzenia)</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">17:30</td><td class="t-i">📍</td><td>Braszów: Piața Sfatului, Czarny Kościół (godziny otwarcia do sprawdzenia), ulica Sforii, Brama Katarzyny</td><td class="t-d">ok. 1 h 30 min</td></tr>
+            <tr class="t-x"><td class="t-h">19:00</td><td class="t-i">🍽</td><td>Lekka kolacja na starówce (makaron), wczesny sen</td><td class="t-d"></td></tr>
+          </tbody></table>
+          <button type="button" class="hotel-btn" onclick="tgH('hotel-d4',this)">🛏 Nocleg – Braszów</button>
+          <div id="hotel-d4" class="hotel">
+            <div class="hotel-head">Hotel testowy – Braszów <span class="badge test">dane testowe</span></div>
+            <table class="hotel-tab">
+              <tbody><tr><th>Noc</th><td>17→18.04 (sob–ndz)</td></tr>
+              <tr><th>Adres</th><td>ul. Przykładowa 1, Braszów</td></tr>
+              <tr><th>Zameldowanie / wymeldowanie</th><td>od 15:00 / do 11:00</td></tr>
+              <tr><th>Pokoje</th><td>do uzupełnienia</td></tr>
+              <tr><th>Śniadanie</th><td>w cenie (test)</td></tr>
+              <tr><th>Parking</th><td>dla 4 samochodów (test)</td></tr>
+              <tr><th>Cena</th><td>ok. 230 zł/os (test)</td></tr>
+              <tr><th>Bezpłatne odwołanie</th><td>do 01.04.2027 (test)</td></tr>
+              <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
+            </tbody></table>
+          </div>
+        </td>
+      </tr>
+      <tr id="brasov-d5" class="det">
+        <td colspan="14">
+          <div class="dh">Braszów · Dzień 5 – 18.04 (ndz): Półmaraton, Zamek Peleș i powrót <span class="badge plan">plan</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-x"><td class="t-h">7:00</td><td class="t-i">🍽</td><td>Lekkie śniadanie, przygotowanie do biegu</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">8:30</td><td class="t-i">🏃</td><td>Dojście na start, rozgrzewka</td><td class="t-d">ok. 30 min</td></tr>
+            <tr class="t-x"><td class="t-h">9:00</td><td class="t-i">🏃</td><td>Start półmaratonu w Braszowie</td><td class="t-d"></td></tr>
+            <tr class="t-x"><td class="t-h">9:00–13:00</td><td class="t-i">🏃</td><td>Bieg i pozbieranie się po biegu: meta, regeneracja, prysznic, wymeldowanie (późne wymeldowanie do uzgodnienia z hotelem)</td><td class="t-d">4 h</td></tr>
+            <tr class="t-x"><td class="t-h">13:00</td><td class="t-i">🍽</td><td>Obiad w Braszowie</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-drive"><td class="t-h">14:00</td><td class="t-i">🚗</td><td>Braszów → Sinaia</td><td class="t-d">ok. 50 km · ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">15:00</td><td class="t-i">📍</td><td>Zamek Peleș i park zamkowy (godziny otwarcia i ostatnie wejście do sprawdzenia)</td><td class="t-d">ok. 1 h 45 min</td></tr>
+            <tr class="t-drive"><td class="t-h">16:45</td><td class="t-i">🚗</td><td>Sinaia → lotnisko Băneasa (wyjazd najpóźniej 17:00)</td><td class="t-d">ok. 125 km · ok. 2–2,5 h</td></tr>
+            <tr class="t-drive"><td class="t-h">19:15</td><td class="t-i">🚗</td><td>Zwrot 4 aut Expedicar na lotnisku Băneasa, odprawa</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">22:05</td><td class="t-i">✈</td><td>Wylot BBU → WAW · WizzAir W6 1482 (przylot 22:55)</td><td class="t-d">1 h 50 min</td></tr>
+          </tbody></table>
         </td>
       </tr>
 
@@ -350,9 +1315,7 @@ a:hover {
         <td>Irlandia</td>
 
         <td class="link">
-          <a href="https://dublincityhalfmarathon.ie/"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a href="https://dublincityhalfmarathon.ie/" target="_blank" rel="noopener noreferrer">
             Strona biegu ↗
           </a>
         </td>
@@ -363,6 +1326,7 @@ a:hover {
         <td class="number">—</td>
         <td>—</td>
 
+        <td class="transport">—</td>
         <td class="transport">—</td>
         <td class="transport">—</td>
         <td class="transport">—</td>
@@ -381,9 +1345,7 @@ a:hover {
         <td>Szkocja</td>
 
         <td class="link">
-          <a href="https://aberdeenmarathon.org/"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a href="https://aberdeenmarathon.org/" target="_blank" rel="noopener noreferrer">
             Strona biegu ↗
           </a>
         </td>
@@ -394,6 +1356,7 @@ a:hover {
         <td class="number">—</td>
         <td>—</td>
 
+        <td class="transport">—</td>
         <td class="transport">—</td>
         <td class="transport">—</td>
         <td class="transport">—</td>
@@ -412,9 +1375,7 @@ a:hover {
         <td>Gruzja</td>
 
         <td class="link">
-          <a href="https://www.tbilisimarathon.ge/en"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a href="https://www.tbilisimarathon.ge/en" target="_blank" rel="noopener noreferrer">
             Strona organizatora ↗
           </a>
         </td>
@@ -425,6 +1386,7 @@ a:hover {
         <td class="number">—</td>
         <td>—</td>
 
+        <td class="transport">—</td>
         <td class="transport">—</td>
         <td class="transport">—</td>
         <td class="transport">—</td>
@@ -443,9 +1405,7 @@ a:hover {
         <td>Włochy</td>
 
         <td class="link">
-          <a href="https://www.fiatorinocitymarathon.it/en-gb/city-half-marathon"
-             target="_blank"
-             rel="noopener noreferrer">
+          <a href="https://www.fiatorinocitymarathon.it/en-gb/city-half-marathon" target="_blank" rel="noopener noreferrer">
             Strona biegu ↗
           </a>
         </td>
@@ -456,6 +1416,7 @@ a:hover {
         <td class="number">—</td>
         <td>—</td>
 
+        <td class="transport">—</td>
         <td class="transport">—</td>
         <td class="transport">—</td>
         <td class="transport">—</td>
@@ -472,5 +1433,18 @@ a:hover {
 
 </main>
 
-</body>
-</html>
+<script>
+function tg(id, b) {
+  var r = document.getElementById(id);
+  var on = r.classList.toggle('show');
+  b.classList.toggle('on', on);
+}
+
+function tgH(id, b) {
+  var on = document.getElementById(id).classList.toggle('show');
+  b.classList.toggle('on', on);
+}
+</script>
+
+
+</body></html>
