@@ -541,7 +541,8 @@ h2 {
 /* TABELA */
 
 .table-wrap {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: calc(100vh - 24px);
   background: white;
   border-radius: 12px;
   box-shadow: 0 5px 25px rgba(20,43,59,.07);
@@ -550,15 +551,23 @@ h2 {
 table {
   border-collapse: collapse;
   width: 100%;
-  min-width: 1900px;
   font-size: 14px;
+}
+
+/* NAGLOWEK TABELI ZAWSZE WIDOCZNY */
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 2px 6px rgba(20,43,59,.12);
 }
 
 th {
   background: #eaf0f3;
   color: #294454;
   text-align: center;
-  padding: 15px 12px;
+  padding: 10px 8px;
   white-space: nowrap;
   border: 1px solid #dce5e9;
 }
@@ -570,7 +579,7 @@ th.group {
 }
 
 td {
-  padding: 16px 12px;
+  padding: 10px 8px;
   border-bottom: 1px solid #e9eef0;
   vertical-align: middle;
 }
@@ -600,8 +609,11 @@ td.number {
   font-size: 16px;
 }
 
+tbody tr:not(.det) > td {
+  white-space: nowrap;
+}
+
 td.team {
-  min-width: 420px;
   line-height: 1.65;
   font-size: 13px;
 }
@@ -659,7 +671,6 @@ a:hover {
 /* PLAN WYJAZDU - PRZYCISKI DNI */
 
 td.plan {
-  min-width: 210px;
   white-space: nowrap;
 }
 
@@ -751,12 +762,13 @@ tr.det ul {
   height: auto;
   border-radius: 8px;
   border: 1px solid #dfe6e9;
-  margin: 6px 0 10px;
+  margin: 6px auto 10px;
   font-family: Arial, sans-serif;
 }
 
 .map-legend {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 6px 18px;
   font-size: 12px;
@@ -772,6 +784,7 @@ tr.det ul {
 }
 
 .map-note {
+  text-align: center;
   margin-top: 8px;
   font-size: 12px;
   color: #73818b;
@@ -920,6 +933,16 @@ table.car-tab {
   color: #1f6fd1;
 }
 
+/* ROZWIJANE WIERSZE - TRESC W WIDOCZNYM OBSZARZE */
+
+.det-in {
+  position: sticky;
+  left: 18px;
+  width: var(--wrapw, auto);
+  max-width: 100%;
+  white-space: normal;
+}
+
 /* TELEFONY */
 
 @media (max-width: 600px) {
@@ -995,7 +1018,7 @@ table.car-tab {
 
         <th>Wyjazd</th>
         <th>Przyjazd</th>
-        <th>Pojazd</th>
+        <th>Samolot</th>
         <th>Transport lokalny</th>
       </tr>
 
@@ -1075,7 +1098,7 @@ table.car-tab {
           <div class="flight">Długość lotu: 1 h 50 min</div>
         </td>
 
-        <td class="transport">Samolot WizzAir
+        <td class="transport">WizzAir
           <div class="flight">W6 1481 / W6 1482</div>
         </td>
 
@@ -1106,42 +1129,51 @@ table.car-tab {
       </tr>
       <tr id="brasov-car1" class="det car">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Auto 1 – Expedicar</div>
           <table class="hotel-tab car-tab">
             <tbody><tr><th>Kierowca</th><td><strong>Marek</strong></td></tr>
             <tr><th>Pasażerowie</th><td>Paulina, Blanka, Janek</td></tr>
           </tbody></table>
+          </div>
         </td>
       </tr>
       <tr id="brasov-car2" class="det car">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Auto 2 – Expedicar</div>
           <table class="hotel-tab car-tab">
             <tbody><tr><th>Kierowca</th><td><strong>Paweł</strong></td></tr>
             <tr><th>Pasażerowie</th><td>Joanna, Wiktor, Ania, Hania</td></tr>
           </tbody></table>
+          </div>
         </td>
       </tr>
       <tr id="brasov-car3" class="det car">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Auto 3 – Expedicar</div>
           <table class="hotel-tab car-tab">
             <tbody><tr><th>Kierowca</th><td><strong>Artur</strong></td></tr>
             <tr><th>Pasażerowie</th><td>Mariusz, Agnieszka, Krzysiek, Ewelina</td></tr>
           </tbody></table>
+          </div>
         </td>
       </tr>
       <tr id="brasov-car4" class="det car">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Auto 4 – Expedicar</div>
           <table class="hotel-tab car-tab">
             <tbody><tr><th>Kierowca</th><td><strong>Darek</strong></td></tr>
             <tr><th>Pasażerowie</th><td>Sylwia, Marysia, Hania</td></tr>
           </tbody></table>
+          </div>
         </td>
       </tr>
       <tr id="brasov-map" class="det">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Mapa całej wycieczki <span class="badge plan">plan</span></div>
           <svg class="static-map" viewBox="0 0 648 600" role="img" aria-label="Mapa trasy wycieczki po Rumunii">
             <rect width="648" height="600" fill="#eef3f5"></rect>
@@ -1163,10 +1195,12 @@ table.car-tab {
           <div class="map-note">
             <a href="https://www.google.com/maps/dir/Baneasa+Airport,+Bucharest/Piata+Mare,+Sibiu/Alba+Carolina+Citadel,+Alba+Iulia/Sighisoara/Bran+Castle/Piata+Sfatului,+Brasov/Peles+Castle,+Sinaia/Baneasa+Airport,+Bucharest" target="_blank" rel="noopener noreferrer">Otwórz trasę w Google Maps ↗</a>
           </div>
+          </div>
         </td>
       </tr>
       <tr id="brasov-d1" class="det">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Dzień 1 – 14.04 (śr): Przelot, odbiór aut i nocleg w Bukareszcie <span class="badge ok">potwierdzone</span></div>
           <table class="tl">
             <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
@@ -1191,10 +1225,12 @@ table.car-tab {
               <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
             </tbody></table>
           </div>
+          </div>
         </td>
       </tr>
       <tr id="brasov-d2" class="det">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Dzień 2 – 15.04 (czw): Bukareszt → Sybin <span class="badge plan">plan</span></div>
           <table class="tl">
             <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
@@ -1221,10 +1257,12 @@ table.car-tab {
               <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
             </tbody></table>
           </div>
+          </div>
         </td>
       </tr>
       <tr id="brasov-d3" class="det">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Dzień 3 – 16.04 (pt): Alba Iulia i Sighișoara <span class="badge plan">plan</span></div>
           <table class="tl">
             <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
@@ -1251,10 +1289,12 @@ table.car-tab {
               <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
             </tbody></table>
           </div>
+          </div>
         </td>
       </tr>
       <tr id="brasov-d4" class="det">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Dzień 4 – 17.04 (sob): Zamek Bran i zwiedzanie Braszowa <span class="badge plan">plan</span></div>
           <table class="tl">
             <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
@@ -1284,10 +1324,12 @@ table.car-tab {
               <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
             </tbody></table>
           </div>
+          </div>
         </td>
       </tr>
       <tr id="brasov-d5" class="det">
         <td colspan="14">
+          <div class="det-in">
           <div class="dh">Braszów · Dzień 5 – 18.04 (ndz): Półmaraton, Zamek Peleș i powrót <span class="badge plan">plan</span></div>
           <table class="tl">
             <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
@@ -1302,6 +1344,7 @@ table.car-tab {
             <tr class="t-drive"><td class="t-h">19:15</td><td class="t-i">🚗</td><td>Zwrot 4 aut Expedicar na lotnisku Băneasa, odprawa</td><td class="t-d">ok. 1 h</td></tr>
             <tr class="t-x"><td class="t-h">22:05</td><td class="t-i">✈</td><td>Wylot BBU → WAW · WizzAir W6 1482 (przylot 22:55)</td><td class="t-d">1 h 50 min</td></tr>
           </tbody></table>
+          </div>
         </td>
       </tr>
 
@@ -1434,6 +1477,13 @@ table.car-tab {
 </main>
 
 <script>
+function fitDet() {
+  var w = document.querySelector('.table-wrap');
+  if (w) document.documentElement.style.setProperty('--wrapw', (w.clientWidth - 60) + 'px');
+}
+fitDet();
+window.addEventListener('resize', fitDet);
+
 function tg(id, b) {
   var r = document.getElementById(id);
   var on = r.classList.toggle('show');
