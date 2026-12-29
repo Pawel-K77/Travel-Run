@@ -470,6 +470,7 @@
   --qs-ease-reorder: ease-in-out !important;
   --z-subtask-modal: 10000 !important;
   --z-above-subtask-modal: 10001 !important;
+  --flow-size-overview-canvas-min-height: 480px !important;
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -989,6 +990,21 @@ tbody tr:hover > td.city {
   background: #f7fafb;
 }
 
+/* PRZYPIETY WIERSZ BIEGU PRZY ROZWINIETYCH SZCZEGOLACH */
+
+tr.pinned > td {
+  position: sticky;
+  top: var(--theadh, 90px);
+  z-index: 3;
+  background: white;
+  border-bottom: 2px solid #20583b;
+}
+
+tr.pinned > td.date,
+tr.pinned > td.city {
+  z-index: 4;
+}
+
 /* TELEFONY */
 
 @media (max-width: 600px) {
@@ -1072,7 +1088,7 @@ tbody tr:hover > td.city {
 
       <!-- BRASZOW -->
 
-      <tr>
+      <tr id="brasov-main">
         <td class="date">18.04.2027</td>
 
         <td class="city">Braszów
@@ -1224,21 +1240,22 @@ tbody tr:hover > td.city {
             <rect width="648" height="600" fill="#eef3f5"></rect>
             <polygon points="40.9,-270.0 126.8,-276.0 183.2,-266.0 324.1,-226.0 380.5,-260.0 563.7,-332.0 662.4,-220.0 746.9,-110.0 789.2,40.0 789.2,220.0 859.7,270.0 993.5,288.0 986.5,360.0 852.6,484.0 842.7,572.0 746.9,524.0 662.4,494.0 493.2,540.0 338.2,580.0 197.3,570.0 98.6,550.0 46.5,522.0 -14.1,480.0 8.5,394.0 -84.6,410.0 -169.1,364.0 -225.5,280.0 -324.1,160.0 -329.8,96.0 -197.3,40.0 -126.8,-80.0 -84.6,-180.0 0.0,-230.0" fill="#f6faf6" stroke="#9bb5a6" stroke-width="1.5"></polygon>
             <path d="M 0.0,310.0 L 98.6,250.0 L 197.3,230.0 L 295.9,210.0 L 394.6,234.0 L 465.1,200.0 L 521.4,150.0 L 493.2,40.0 L 465.1,0.0" fill="none" stroke="#d6e4d9" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path>
-            <text x="225.5" y="284.0" font-size="12" fill="#8aa597" font-style="italic">Karpaty</text>
+            <text x="84.6" y="320.0" font-size="12" fill="#8aa597" font-style="italic">Karpaty</text>
             <text x="394.6" y="584.0" font-size="11" fill="#9ba5ab" letter-spacing="2">BUŁGARIA</text>
             <text x="56.4" y="30.0" font-size="14" fill="#b4c4ba" letter-spacing="4">RUMUNIA</text>
-            <polyline points="493.2,426.0 218.4,160.0" fill="none" stroke="#20583b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="218.4,160.0 136.7,106.0 310.0,76.0" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="310.0,76.0 390.4,218.0 421.4,192.0" fill="none" stroke="#8a5a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="421.4,192.0 414.3,248.0 493.2,426.0" fill="none" stroke="#6d2e8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><circle cx="355.8" cy="293.0" r="11" fill="#20583b" stroke="white" stroke-width="2"></circle><text x="355.8" y="297.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">2</text><circle cx="177.55" cy="133.0" r="11" fill="#c0392b" stroke="white" stroke-width="2"></circle><text x="177.55" y="137.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">3</text><circle cx="350.2" cy="147.0" r="11" fill="#8a5a00" stroke="white" stroke-width="2"></circle><text x="350.2" y="151.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">4</text><circle cx="417.85" cy="220.0" r="11" fill="#6d2e8a" stroke="white" stroke-width="2"></circle><text x="417.85" y="224.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">5</text>
-            <circle cx="493.2" cy="426.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="481.2" y="430.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Bukareszt / lotnisko Băneasa 🛏</text><circle cx="218.4" cy="160.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="206.4" y="164.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Sybin 🛏</text><circle cx="136.7" cy="106.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="124.69999999999999" y="110.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Alba Iulia</text><circle cx="310.0" cy="76.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="322.0" y="80.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Sighișoara 🛏</text><circle cx="390.4" cy="218.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="378.4" y="222.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Zamek Bran</text><circle cx="421.4" cy="192.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="433.4" y="196.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Braszów 🛏</text><circle cx="414.3" cy="248.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="426.3" y="252.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Zamek Peleș (Sinaia)</text>
+            <polyline points="493.2,420.0 293.1,292.0" fill="none" stroke="#26749b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="293.1,292.0 239.6,260.0 218.4,160.0" fill="none" stroke="#20583b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="218.4,160.0 136.7,106.0 310.0,76.0" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="310.0,76.0 390.4,218.0 421.4,192.0" fill="none" stroke="#8a5a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><polyline points="421.4,192.0 414.3,248.0 493.2,420.0" fill="none" stroke="#6d2e8a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"></polyline><circle cx="393.1" cy="356.0" r="11" fill="#26749b" stroke="white" stroke-width="2"></circle><text x="393.1" y="360.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">1</text><circle cx="266.4" cy="276.0" r="11" fill="#20583b" stroke="white" stroke-width="2"></circle><text x="266.4" y="280.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">2</text><circle cx="177.6" cy="133.0" r="11" fill="#c0392b" stroke="white" stroke-width="2"></circle><text x="177.6" y="137.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">3</text><circle cx="350.2" cy="147.0" r="11" fill="#8a5a00" stroke="white" stroke-width="2"></circle><text x="350.2" y="151.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">4</text><circle cx="417.9" cy="220.0" r="11" fill="#6d2e8a" stroke="white" stroke-width="2"></circle><text x="417.9" y="224.0" text-anchor="middle" font-size="11" font-weight="bold" fill="white">5</text>
+            <circle cx="493.2" cy="420.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="481.2" y="424.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Bukareszt / lotnisko Băneasa</text><circle cx="293.1" cy="292.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="281.1" y="296.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Curtea de Argeș 🛏</text><circle cx="239.6" cy="260.0" r="4" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="227.6" y="264.0" text-anchor="end" font-size="11" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Monaster Cozia</text><circle cx="218.4" cy="160.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="206.4" y="164.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Sybin 🛏</text><circle cx="136.7" cy="106.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="124.69999999999999" y="110.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Alba Iulia</text><circle cx="310.0" cy="76.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="322.0" y="80.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Sighișoara 🛏</text><circle cx="390.4" cy="218.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="378.4" y="222.0" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Zamek Bran</text><circle cx="421.4" cy="192.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="433.4" y="196.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Braszów 🛏</text><circle cx="414.3" cy="248.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="426.3" y="252.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Zamek Peleș (Sinaia)</text>
           </svg>
           <div class="map-legend">
-            <span><i style="background:#20583b"></i>Dzień 2 · Bukareszt → Sybin</span>
+            <span><i style="background:#26749b"></i>Dzień 1 · lotnisko → Curtea de Argeș</span>
+            <span><i style="background:#20583b"></i>Dzień 2 · Curtea de Argeș → Cozia → Sybin</span>
             <span><i style="background:#c0392b"></i>Dzień 3 · Sybin → Alba Iulia → Sighișoara</span>
-            <span><i style="background:#8a5a00"></i>Dzień 4 · Sighișoara → Bran → Braszów (zwiedzanie)</span>
+            <span><i style="background:#8a5a00"></i>Dzień 4 · Sighișoara → Bran → Braszów</span>
             <span><i style="background:#6d2e8a"></i>Dzień 5 · Braszów → Peleș → lotnisko Băneasa</span>
             <span>🛏 nocleg</span>
           </div>
           <div class="map-note">
-            <a href="https://www.google.com/maps/dir/Baneasa+Airport,+Bucharest/Piata+Mare,+Sibiu/Alba+Carolina+Citadel,+Alba+Iulia/Sighisoara/Bran+Castle/Piata+Sfatului,+Brasov/Peles+Castle,+Sinaia/Baneasa+Airport,+Bucharest" target="_blank" rel="noopener noreferrer">Otwórz trasę w Google Maps ↗</a>
+            <a href="https://www.google.com/maps/dir/Baneasa+Airport,+Bucharest/Curtea+de+Arges+Monastery/Cozia+Monastery/Piata+Mare,+Sibiu/Alba+Carolina+Citadel,+Alba+Iulia/Sighisoara/Bran+Castle/Piata+Sfatului,+Brasov/Peles+Castle,+Sinaia/Baneasa+Airport,+Bucharest" target="_blank" rel="noopener noreferrer">Otwórz trasę w Google Maps ↗</a>
           </div>
           </div>
         </td>
@@ -1246,22 +1263,22 @@ tbody tr:hover > td.city {
       <tr id="brasov-d1" class="det">
         <td colspan="13">
           <div class="det-in">
-          <div class="dh">Braszów · Dzień 1 – 14.04 (śr): Przelot, odbiór aut i nocleg w Bukareszcie <span class="badge ok">potwierdzone</span></div>
+          <div class="dh">Braszów · Dzień 1 – 14.04 (śr): Przelot, odbiór aut i nocleg w Curtea de Argeș <span class="badge ok">potwierdzone</span></div>
           <table class="tl">
             <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
             <tr class="t-x"><td class="t-h">18:40</td><td class="t-i">✈</td><td>Wylot Warszawa → Bukareszt (lotnisko Băneasa) · WizzAir W6 1481</td><td class="t-d">1 h 50 min</td></tr>
             <tr class="t-x"><td class="t-h">21:30</td><td class="t-i">✈</td><td>Przylot na lotnisko Bukareszt Băneasa (czas lokalny)</td><td class="t-d"></td></tr>
             <tr class="t-drive"><td class="t-h">21:45</td><td class="t-i">🚗</td><td>Odbiór 4 aut Expedicar na lotnisku Băneasa (odbiór wieczorem potwierdzić z wypożyczalnią)</td><td class="t-d">ok. 45 min</td></tr>
-            <tr class="t-drive"><td class="t-h">22:30</td><td class="t-i">🚗</td><td>Przejazd do hotelu w Bukareszcie</td><td class="t-d">ok. 30 min</td></tr>
-            <tr class="t-x"><td class="t-h">ok. 23:00</td><td class="t-i">🛏</td><td>Zameldowanie, nocleg w Bukareszcie</td><td class="t-d"></td></tr>
+            <tr class="t-drive"><td class="t-h">22:30</td><td class="t-i">🚗</td><td>Lotnisko Băneasa → Curtea de Argeș (autostrada A1 do Pitești, dalej DN7C)</td><td class="t-d">ok. 165 km · ok. 2 h</td></tr>
+            <tr class="t-x"><td class="t-h">ok. 0:30</td><td class="t-i">🛏</td><td>Zameldowanie, nocleg w Curtea de Argeș (późne zameldowanie uzgodnić z hotelem)</td><td class="t-d"></td></tr>
           </tbody></table>
-          <button type="button" class="hotel-btn" onclick="tgH('hotel-d1',this)">🛏 Nocleg – Bukareszt</button>
+          <button type="button" class="hotel-btn" onclick="tgH('hotel-d1',this)">🛏 Nocleg – Curtea de Argeș</button>
           <div id="hotel-d1" class="hotel">
-            <div class="hotel-head">Hotel testowy – Bukareszt <span class="badge test">dane testowe</span></div>
+            <div class="hotel-head">Hotel testowy – Curtea de Argeș <span class="badge test">dane testowe</span></div>
             <table class="hotel-tab">
               <tbody><tr><th>Noc</th><td>14→15.04 (śr–czw)</td></tr>
-              <tr><th>Adres</th><td>ul. Przykładowa 1, Bukareszt</td></tr>
-              <tr><th>Zameldowanie / wymeldowanie</th><td>od 15:00 / do 11:00</td></tr>
+              <tr><th>Adres</th><td>ul. Przykładowa 1, Curtea de Argeș</td></tr>
+              <tr><th>Zameldowanie / wymeldowanie</th><td>późne zameldowanie ok. 0:30 (uzgodnić) / do 11:00</td></tr>
               <tr><th>Pokoje</th><td>do uzupełnienia</td></tr>
               <tr><th>Śniadanie</th><td>w cenie (test)</td></tr>
               <tr><th>Parking</th><td>dla 4 samochodów (test)</td></tr>
@@ -1276,16 +1293,17 @@ tbody tr:hover > td.city {
       <tr id="brasov-d2" class="det">
         <td colspan="13">
           <div class="det-in">
-          <div class="dh">Braszów · Dzień 2 – 15.04 (czw): Bukareszt → Sybin <span class="badge plan">plan</span></div>
+          <div class="dh">Braszów · Dzień 2 – 15.04 (czw): Curtea de Argeș → Cozia → Sybin <span class="badge plan">plan</span></div>
           <table class="tl">
             <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
-            <tr class="t-drive"><td class="t-h">9:00</td><td class="t-i">🚗</td><td>Wyjazd z Bukaresztu (A1 Pitești, dolina Oltu)</td><td class="t-d">ok. 200 km · ok. 2 h 45 min</td></tr>
-            <tr class="t-x"><td class="t-h">11:45</td><td class="t-i">📍</td><td>Monaster Cozia – krótki postój i kawa</td><td class="t-d">ok. 45 min</td></tr>
-            <tr class="t-drive"><td class="t-h">12:30</td><td class="t-i">🚗</td><td>Cozia → Sybin</td><td class="t-d">ok. 80 km · ok. 1 h 20 min</td></tr>
-            <tr class="t-x"><td class="t-h">13:50</td><td class="t-i">🍽</td><td>Zameldowanie i obiad</td><td class="t-d">ok. 1 h</td></tr>
-            <tr class="t-x"><td class="t-h">15:00</td><td class="t-i">📍</td><td>Sybin: Rynek Duży, Wieża Rady (punkt widokowy), Rynek Mały, Most Kłamców</td><td class="t-d">ok. 2 h</td></tr>
-            <tr class="t-x"><td class="t-h">17:00</td><td class="t-i">📍</td><td>Katedra ewangelicka (wejście na wieżę), mury miejskie przy ul. Cetății</td><td class="t-d">ok. 1 h 30 min</td></tr>
-            <tr class="t-x"><td class="t-h">19:00</td><td class="t-i">🍽</td><td>Kolacja, nocleg w Sybinie</td><td class="t-d"></td></tr>
+            <tr class="t-x"><td class="t-h">9:00</td><td class="t-i">📍</td><td>Monaster Curtea de Argeș – nekropolia królów Rumunii, legenda o mistrzu Manole</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-drive"><td class="t-h">10:00</td><td class="t-i">🚗</td><td>Curtea de Argeș → Râmnicu Vâlcea → Monaster Cozia</td><td class="t-d">ok. 60 km · ok. 1 h 10 min</td></tr>
+            <tr class="t-x"><td class="t-h">11:10</td><td class="t-i">📍</td><td>Monaster Cozia (XIV w.) – krótki postój</td><td class="t-d">ok. 45 min</td></tr>
+            <tr class="t-drive"><td class="t-h">12:00</td><td class="t-i">🚗</td><td>Cozia → Sybin przełomem Oltu</td><td class="t-d">ok. 80 km · ok. 1 h 20 min</td></tr>
+            <tr class="t-x"><td class="t-h">13:20</td><td class="t-i">🍽</td><td>Zameldowanie i obiad w Sybinie</td><td class="t-d">ok. 1 h 10 min</td></tr>
+            <tr class="t-x"><td class="t-h">14:30</td><td class="t-i">📍</td><td>Sybin: Rynek Duży, Wieża Rady (punkt widokowy), Rynek Mały, Most Kłamców</td><td class="t-d">ok. 2 h</td></tr>
+            <tr class="t-x"><td class="t-h">16:30</td><td class="t-i">📍</td><td>Katedra ewangelicka (wejście na wieżę), mury miejskie przy ul. Cetății</td><td class="t-d">ok. 1 h 30 min</td></tr>
+            <tr class="t-x"><td class="t-h">18:00</td><td class="t-i">🍽</td><td>Kolacja, nocleg w Sybinie</td><td class="t-d"></td></tr>
           </tbody></table>
           <button type="button" class="hotel-btn" onclick="tgH('hotel-d2',this)">🛏 Nocleg – Sybin</button>
           <div id="hotel-d2" class="hotel">
@@ -1527,6 +1545,16 @@ function fitDet() {
   if (w) document.documentElement.style.setProperty('--wrapw', (w.clientWidth - 60) + 'px');
   var c1 = document.querySelector('th.pin1');
   if (c1) document.documentElement.style.setProperty('--c1w', c1.getBoundingClientRect().width + 'px');
+  var th = document.querySelector('thead');
+  if (th) document.documentElement.style.setProperty('--theadh', th.getBoundingClientRect().height + 'px');
+}
+
+function pinRow(id) {
+  var p = id.split('-')[0];
+  var row = document.getElementById(p + '-main');
+  if (!row) return;
+  var open = document.querySelector('tr.det.show[id^="' + p + '-"]');
+  row.classList.toggle('pinned', !!open);
 }
 fitDet();
 window.addEventListener('resize', fitDet);
@@ -1535,6 +1563,7 @@ function tg(id, b) {
   var r = document.getElementById(id);
   var on = r.classList.toggle('show');
   b.classList.toggle('on', on);
+  pinRow(id);
 }
 
 function tgH(id, b) {
