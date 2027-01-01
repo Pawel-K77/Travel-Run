@@ -209,7 +209,6 @@
   --qs-warning-light: #fffbbd !important;
   --qs-info-default: #006ce0 !important;
   --qs-info-dark: #002a66 !important;
-  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
   --safe-top: 0px !important;
   --safe-bottom: 0px !important;
   --safe-left: 0px !important;
@@ -343,6 +342,7 @@
   --qs-font-base-letter-spacing: .15px !important;
   --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
   --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
   --qs-gradient-automation-light-stop: #ffe0fb !important;
   --qs-gradient-automation-medium-stop: #b3008f !important;
   --qs-gradient-automation-stop: #d600ba !important;
@@ -449,7 +449,7 @@
   --qs-warning-experimental-light: #fffbbd !important;
   --qs-warning-experimental-light-foreground: #fffbbd !important;
   --qs-warning-inverse: #573a00 !important;
-  --qs-warning-medium: #db9200 !important;
+  --qs-warning-medium: #8a5a00 !important;
   --qs-warning-soft: #ffed4d !important;
   --qs-width-modal-lg: 1136px !important;
   --qs-width-modal-md: 600px !important;
@@ -470,7 +470,6 @@
   --qs-ease-reorder: ease-in-out !important;
   --z-subtask-modal: 10000 !important;
   --z-above-subtask-modal: 10001 !important;
-  --flow-size-overview-canvas-min-height: 480px !important;
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -1005,6 +1004,15 @@ tr.pinned > td.city {
   z-index: 4;
 }
 
+/* NAZWA BIEGU POD MIASTEM */
+
+.race {
+  font-size: 12px;
+  font-weight: normal;
+  color: #26749b;
+  margin-top: 2px;
+}
+
 /* TELEFONY */
 
 @media (max-width: 600px) {
@@ -1077,7 +1085,7 @@ tr.pinned > td.city {
         <th>Ekipa</th>
 
         <th>Wyjazd</th>
-        <th>Przyjazd</th>
+        <th>Powrót</th>
         <th>Samolot</th>
         <th>Transport lokalny</th>
       </tr>
@@ -1085,6 +1093,258 @@ tr.pinned > td.city {
     </thead>
 
     <tbody>
+
+      <!-- VISTA ALEGRE -->
+
+      <tr id="va-main">
+        <td class="date">17.01.2027</td>
+
+        <td class="city">Cartagena
+          <div class="country">Hiszpania</div>
+          <div class="race">CxM Vista Alegre – Sierra Gorda</div>
+        </td>
+
+        <td class="link">
+          <a href="https://www.carreraslevante.com/carreras/cxm-vista-alegre-sierra-gorda" target="_blank" rel="noopener noreferrer">
+            Link ↗
+          </a>
+        </td>
+
+        <td class="pending">☐</td>
+
+        <td class="number">2</td>
+        <td class="number">0</td>
+        <td class="team">
+
+          <div class="team-group">
+            <strong>Kozielscy:</strong>
+            Paweł, Joanna
+          </div>
+
+        </td>
+
+        <td class="transport">14.01 (czwartek)
+          <div class="flight">WAW 06:10 → ALC 09:55</div>
+          <div class="flight">Czas lotu: 3 h 45 min</div>
+        </td>
+
+        <td class="transport">18.01 (poniedziałek)
+          <div class="flight">ALC 07:45 → WAW 11:05</div>
+          <div class="flight">Czas lotu: 3 h 20 min</div>
+        </td>
+
+        <td class="transport">WizzAir / Ryanair
+          <div class="flight">powrót: FR 6072</div>
+          <div class="flight">planowane</div>
+        </td>
+
+        <td class="transport">Wypożyczalnia <strong>Wiber Rent a Car</strong>
+          <div class="flight">1 samochód</div>
+          <div class="flight">Odbiór: 14.01 ok. 10:30, lotnisko Alicante</div>
+          <div class="flight">Zwrot: 18.01 ok. 6:00, lotnisko Alicante</div>
+          <div class="flight"><a href="https://www.wiberrentacar.com/en/car-rental-alicante-airport" target="_blank" rel="noopener noreferrer">wiberrentacar.com ↗</a></div>
+          <div class="btns car-btns">
+            <button type="button" onclick="tg('va-car1',this)">🚗 Auto 1 · Paweł</button>
+          </div>
+        </td>
+
+        <td class="vacation">2 dni</td>
+        <td class="plan">
+          <div class="btns">
+            <button type="button" class="map-btn" onclick="tg('va-map',this)">🗺 Mapa</button>
+            <button type="button" onclick="tg('va-d1',this)">Dzień 1 · 14.01 (czw)</button>
+            <button type="button" onclick="tg('va-d2',this)">Dzień 2 · 15.01 (pt)</button>
+            <button type="button" onclick="tg('va-d3',this)">Dzień 3 · 16.01 (sob)</button>
+            <button type="button" onclick="tg('va-d4',this)">Dzień 4 · 17.01 (ndz)</button>
+            <button type="button" onclick="tg('va-d5',this)">Dzień 5 · 18.01 (pon)</button>
+          </div>
+        </td>
+      </tr>
+      <tr id="va-car1" class="det car">
+        <td colspan="13">
+          <div class="det-in">
+          <div class="dh">Vista Alegre · Auto 1 – Wiber Rent a Car</div>
+          <table class="hotel-tab car-tab">
+            <tbody><tr><th>Kierowca</th><td><strong>Paweł</strong></td></tr>
+            <tr><th>Pasażerowie</th><td>Joanna</td></tr>
+          </tbody></table>
+          </div>
+        </td>
+      </tr>
+      <tr id="va-map" class="det">
+        <td colspan="13">
+          <div class="det-in">
+          <div class="dh">Vista Alegre · Mapa <span class="badge plan">plan</span></div>
+          <svg class="static-map" viewBox="0 0 574 550" role="img" aria-label="Mapa trasy wyjazdu do Cartageny">
+            <rect width="574" height="550" fill="#e3eef6"></rect>
+            <polygon points="574.4,20.0 548.7,40.0 528.9,50.0 479.3,90.0 473.4,122.5 445.7,152.5 439.7,180.0 419.9,210.0 426.8,225.0 431.8,245.0 439.7,267.5 416.0,280.0 380.3,282.5 324.8,287.5 261.5,325.0 213.9,380.0 200.1,425.0 140.6,495.0 87.2,470.0 57.4,485.0 0.0,492.5 0.0,0.0 574.4,0.0" fill="#f6faf6" stroke="#9bb5a6" stroke-width="1.5"></polygon>
+            <polygon points="416.0,222.5 424.9,230.0 427.8,250.0 423.9,262.5 408.0,265.0 402.1,245.0" fill="#e3eef6" stroke="#9bb5a6" stroke-width="1"></polygon>
+            <text x="336.7" y="437.5" font-size="13" fill="#7aa3bf" font-style="italic" letter-spacing="2">Morze Śródziemne</text>
+            <text x="59.4" y="50.0" font-size="14" fill="#b4c4ba" letter-spacing="4">HISZPANIA</text>
+            <circle cx="350.6" cy="177.5" r="3.5" fill="#9ba5ab"></circle><text x="342.6" y="181.5" text-anchor="end" font-size="11" fill="#9ba5ab">Murcia</text>
+            <line x1="460.3" y1="102.7" x2="375.5" y2="272.0" stroke="#26749b" stroke-width="4" stroke-linecap="round" opacity=".9"></line><line x1="382.7" y1="275.6" x2="467.5" y2="106.3" stroke="#8a5a00" stroke-width="4" stroke-linecap="round" opacity=".9"></line><line x1="379.1" y1="273.8" x2="87.2" y2="465.0" stroke="#20583b" stroke-width="4" stroke-linecap="round" opacity=".9"></line><line x1="379.1" y1="273.8" x2="430.8" y2="250.0" stroke="#c0392b" stroke-width="4" stroke-linecap="round" opacity=".9"></line>
+            <circle cx="412.6" cy="184.7" r="11" fill="#26749b" stroke="white" stroke-width="2"></circle><text x="412.6" y="188.7" text-anchor="middle" font-size="11" font-weight="bold" fill="white">1</text><circle cx="430.4" cy="193.6" r="11" fill="#8a5a00" stroke="white" stroke-width="2"></circle><text x="430.4" y="197.6" text-anchor="middle" font-size="11" font-weight="bold" fill="white">4</text><circle cx="233.2" cy="369.4" r="11" fill="#20583b" stroke="white" stroke-width="2"></circle><text x="233.2" y="373.4" text-anchor="middle" font-size="11" font-weight="bold" fill="white">2</text><circle cx="405.0" cy="261.9" r="11" fill="#c0392b" stroke="white" stroke-width="2"></circle><text x="405.0" y="265.9" text-anchor="middle" font-size="11" font-weight="bold" fill="white">3</text>
+            <circle cx="463.9" cy="104.5" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="475.9" y="108.5" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Lotnisko Alicante ✈ 🛏</text><circle cx="379.1" cy="273.8" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="367.1" y="277.8" text-anchor="end" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Cartagena / Vista Alegre 🛏 🏃</text><circle cx="430.8" cy="250.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="442.8" y="254.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">La Manga</text><circle cx="87.2" cy="465.0" r="6" fill="white" stroke="#263746" stroke-width="2.5"></circle><text x="99.2" y="469.0" text-anchor="start" font-size="13" font-weight="bold" fill="#263746" stroke="white" stroke-width="3.5" paint-order="stroke">Almería</text>
+          </svg>
+          <div class="map-legend">
+            <span><i style="background:#26749b"></i>Dzień 1 · lotnisko Alicante → Cartagena</span>
+            <span><i style="background:#20583b"></i>Dzień 2 · Cartagena ↔ Almería</span>
+            <span><i style="background:#c0392b"></i>Dzień 3 · Cartagena ↔ La Manga</span>
+            <span><i style="background:#8a5a00"></i>Dzień 4 · bieg w Vista Alegre, wieczorem przejazd pod lotnisko</span>
+            <span>✈ Dzień 5 · zwrot auta i wylot</span>
+            <span>🛏 nocleg</span>
+          </div>
+          <div class="map-note">
+            <a href="https://www.google.com/maps/dir/Alicante-Elche+Airport/Cartagena,+Spain/Alcazaba+de+Almeria/Cartagena,+Spain/La+Manga+del+Mar+Menor/Cartagena,+Spain/Alicante-Elche+Airport" target="_blank" rel="noopener noreferrer">Otwórz trasę w Google Maps ↗</a>
+          </div>
+          </div>
+        </td>
+      </tr>
+      <tr id="va-d1" class="det">
+        <td colspan="13">
+          <div class="det-in">
+          <div class="dh">Vista Alegre · Dzień 1 – 14.01 (czw): Przylot i Cartagena <span class="badge plan">plan</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-x"><td class="t-h">06:10</td><td class="t-i">✈</td><td>Wylot Warszawa → Alicante · WizzAir</td><td class="t-d">3 h 45 min</td></tr>
+            <tr class="t-x"><td class="t-h">09:55</td><td class="t-i">✈</td><td>Przylot na lotnisko Alicante</td><td class="t-d"></td></tr>
+            <tr class="t-drive"><td class="t-h">10:30</td><td class="t-i">🚗</td><td>Odbiór auta Wiber Rent a Car (darmowy shuttle z lotniska do biura w Torrellano)</td><td class="t-d">ok. 30 min</td></tr>
+            <tr class="t-drive"><td class="t-h">11:00</td><td class="t-i">🚗</td><td>Lotnisko Alicante → Cartagena</td><td class="t-d">ok. 100 km · ok. 1 h 20 min</td></tr>
+            <tr class="t-x"><td class="t-h">12:30</td><td class="t-i">🍽</td><td>Zameldowanie i obiad</td><td class="t-d">ok. 1 h 15 min</td></tr>
+            <tr class="t-x"><td class="t-h">13:45</td><td class="t-i">📍</td><td>Cartagena: Teatr Rzymski (muzeum), Calle Mayor, ratusz, port</td><td class="t-d">ok. 2 h 30 min</td></tr>
+            <tr class="t-x"><td class="t-h">16:15</td><td class="t-i">📍</td><td>Zamek Concepción – punkt widokowy nad portem (winda panoramiczna)</td><td class="t-d">ok. 1 h 15 min</td></tr>
+            <tr class="t-x"><td class="t-h">17:30</td><td class="t-i">🍽</td><td>Kolacja, nocleg w Cartagenie</td><td class="t-d"></td></tr>
+          </tbody></table>
+          <button type="button" class="hotel-btn" onclick="tgH('hotel-va-d1',this)">🛏 Nocleg – Cartagena</button>
+          <div id="hotel-va-d1" class="hotel">
+            <div class="hotel-head">Hotel testowy – Cartagena <span class="badge test">dane testowe</span></div>
+            <table class="hotel-tab">
+              <tbody><tr><th>Noc</th><td>14→15.01 (czw–pt)</td></tr>
+              <tr><th>Adres</th><td>ul. Przykładowa 1, Cartagena</td></tr>
+              <tr><th>Zameldowanie / wymeldowanie</th><td>od 15:00 (wcześniejsze zameldowanie ok. 12:30 – uzgodnić) / do 11:00</td></tr>
+              <tr><th>Pokoje</th><td>do uzupełnienia</td></tr>
+              <tr><th>Śniadanie</th><td>w cenie (test)</td></tr>
+              <tr><th>Parking</th><td>dla 1 samochodu (test)</td></tr>
+              <tr><th>Cena</th><td>ok. 200 zł/os (test)</td></tr>
+              <tr><th>Bezpłatne odwołanie</th><td>do 10.01.2027 (test)</td></tr>
+              <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
+            </tbody></table>
+          </div>
+          </div>
+        </td>
+      </tr>
+      <tr id="va-d2" class="det">
+        <td colspan="13">
+          <div class="det-in">
+          <div class="dh">Vista Alegre · Dzień 2 – 15.01 (pt): Almería <span class="badge plan">plan</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-drive"><td class="t-h">9:00</td><td class="t-i">🚗</td><td>Cartagena → Almería (autostrada AP-7 / A-7)</td><td class="t-d">ok. 210 km · ok. 2 h 15 min</td></tr>
+            <tr class="t-x"><td class="t-h">11:15</td><td class="t-i">📍</td><td>Alcazaba w Almerii – mauretańska twierdza nad miastem</td><td class="t-d">ok. 2 h</td></tr>
+            <tr class="t-x"><td class="t-h">13:15</td><td class="t-i">🍽</td><td>Obiad w Almerii</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">14:15</td><td class="t-i">📍</td><td>Katedra i centrum (Paseo de Almería)</td><td class="t-d">ok. 1 h 15 min</td></tr>
+            <tr class="t-drive"><td class="t-h">15:30</td><td class="t-i">🚗</td><td>Almería → Cartagena</td><td class="t-d">ok. 210 km · ok. 2 h 15 min</td></tr>
+            <tr class="t-x"><td class="t-h">17:45</td><td class="t-i">🍽</td><td>Kolacja, nocleg w Cartagenie (najdłuższy dzień – ok. 4,5 h jazdy)</td><td class="t-d"></td></tr>
+          </tbody></table>
+          <button type="button" class="hotel-btn" onclick="tgH('hotel-va-d2',this)">🛏 Nocleg – Cartagena</button>
+          <div id="hotel-va-d2" class="hotel">
+            <div class="hotel-head">Hotel testowy – Cartagena <span class="badge test">dane testowe</span></div>
+            <table class="hotel-tab">
+              <tbody><tr><th>Noc</th><td>15→16.01 (pt–sob)</td></tr>
+              <tr><th>Adres</th><td>ul. Przykładowa 1, Cartagena</td></tr>
+              <tr><th>Zameldowanie / wymeldowanie</th><td>od 15:00 / do 11:00</td></tr>
+              <tr><th>Pokoje</th><td>do uzupełnienia</td></tr>
+              <tr><th>Śniadanie</th><td>w cenie (test)</td></tr>
+              <tr><th>Parking</th><td>dla 1 samochodu (test)</td></tr>
+              <tr><th>Cena</th><td>ok. 200 zł/os (test)</td></tr>
+              <tr><th>Bezpłatne odwołanie</th><td>do 10.01.2027 (test)</td></tr>
+              <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
+            </tbody></table>
+          </div>
+          </div>
+        </td>
+      </tr>
+      <tr id="va-d3" class="det">
+        <td colspan="13">
+          <div class="det-in">
+          <div class="dh">Vista Alegre · Dzień 3 – 16.01 (sob): La Manga i odbiór pakietów <span class="badge plan">plan</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-drive"><td class="t-h">9:00</td><td class="t-i">🚗</td><td>Cartagena → La Manga del Mar Menor</td><td class="t-d">ok. 35 km · ok. 35 min</td></tr>
+            <tr class="t-x"><td class="t-h">9:45</td><td class="t-i">📍</td><td>La Manga: mierzeja między Mar Menor a Morzem Śródziemnym, plaże, spacer</td><td class="t-d">ok. 3 h</td></tr>
+            <tr class="t-x"><td class="t-h">12:45</td><td class="t-i">🍽</td><td>Obiad w La Manga</td><td class="t-d">ok. 1 h 15 min</td></tr>
+            <tr class="t-drive"><td class="t-h">14:00</td><td class="t-i">🚗</td><td>La Manga → Cartagena</td><td class="t-d">ok. 35 min</td></tr>
+            <tr class="t-x"><td class="t-h">14:45</td><td class="t-i">🏃</td><td>Odbiór pakietów startowych (godziny biura zawodów do sprawdzenia)</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">16:00</td><td class="t-i">🍽</td><td>Odpoczynek, lekka kolacja, wczesny sen</td><td class="t-d"></td></tr>
+          </tbody></table>
+          <button type="button" class="hotel-btn" onclick="tgH('hotel-va-d3',this)">🛏 Nocleg – Cartagena</button>
+          <div id="hotel-va-d3" class="hotel">
+            <div class="hotel-head">Hotel testowy – Cartagena <span class="badge test">dane testowe</span></div>
+            <table class="hotel-tab">
+              <tbody><tr><th>Noc</th><td>16→17.01 (sob–ndz)</td></tr>
+              <tr><th>Adres</th><td>ul. Przykładowa 1, Cartagena</td></tr>
+              <tr><th>Zameldowanie / wymeldowanie</th><td>od 15:00 / późne wymeldowanie 17.01 ok. 13:00, po biegu (uzgodnić)</td></tr>
+              <tr><th>Pokoje</th><td>do uzupełnienia</td></tr>
+              <tr><th>Śniadanie</th><td>w cenie (test)</td></tr>
+              <tr><th>Parking</th><td>dla 1 samochodu (test)</td></tr>
+              <tr><th>Cena</th><td>ok. 200 zł/os (test)</td></tr>
+              <tr><th>Bezpłatne odwołanie</th><td>do 10.01.2027 (test)</td></tr>
+              <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
+            </tbody></table>
+          </div>
+          </div>
+        </td>
+      </tr>
+      <tr id="va-d4" class="det">
+        <td colspan="13">
+          <div class="det-in">
+          <div class="dh">Vista Alegre · Dzień 4 – 17.01 (ndz): Bieg, Cartagena i przejazd pod lotnisko <span class="badge plan">plan</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-x"><td class="t-h">7:30</td><td class="t-i">🍽</td><td>Śniadanie, przygotowanie do biegu</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-drive"><td class="t-h">8:45</td><td class="t-i">🚗</td><td>Dojazd na start w Vista Alegre (Cartagena)</td><td class="t-d">ok. 15 min</td></tr>
+            <tr class="t-x"><td class="t-h">9:45</td><td class="t-i">🏃</td><td>Start biegu CxM Vista Alegre – Sierra Gorda</td><td class="t-d"></td></tr>
+            <tr class="t-x"><td class="t-h">9:45–12:45</td><td class="t-i">🏃</td><td>Bieg i pozbieranie się po biegu (czas do potwierdzenia)</td><td class="t-d">ok. 3 h</td></tr>
+            <tr class="t-x"><td class="t-h">13:00</td><td class="t-i">🛏</td><td>Prysznic i wymeldowanie (późne wymeldowanie do uzgodnienia z hotelem)</td><td class="t-d">ok. 45 min</td></tr>
+            <tr class="t-x"><td class="t-h">13:45</td><td class="t-i">🍽</td><td>Obiad w Cartagenie</td><td class="t-d">ok. 1 h 15 min</td></tr>
+            <tr class="t-x"><td class="t-h">15:00</td><td class="t-i">📍</td><td>Czas wolny / dokończenie zwiedzania Cartageny</td><td class="t-d">ok. 3 h</td></tr>
+            <tr class="t-x"><td class="t-h">18:00</td><td class="t-i">🍽</td><td>Kolacja w Cartagenie</td><td class="t-d">ok. 1 h 15 min</td></tr>
+            <tr class="t-drive"><td class="t-h">19:15</td><td class="t-i">🚗</td><td>Cartagena → okolice lotniska Alicante (Elche / Alicante)</td><td class="t-d">ok. 100 km · ok. 1 h 20 min</td></tr>
+            <tr class="t-x"><td class="t-h">ok. 20:45</td><td class="t-i">🛏</td><td>Zameldowanie, nocleg przy lotnisku Alicante</td><td class="t-d"></td></tr>
+          </tbody></table>
+          <button type="button" class="hotel-btn" onclick="tgH('hotel-va-d4',this)">🛏 Nocleg – lotnisko Alicante</button>
+          <div id="hotel-va-d4" class="hotel">
+            <div class="hotel-head">Hotel testowy – okolice lotniska Alicante <span class="badge test">dane testowe</span></div>
+            <table class="hotel-tab">
+              <tbody><tr><th>Noc</th><td>17→18.01 (ndz–pon)</td></tr>
+              <tr><th>Adres</th><td>ul. Przykładowa 1, Elche / Alicante (ok. 15 min od lotniska)</td></tr>
+              <tr><th>Zameldowanie / wymeldowanie</th><td>ok. 20:45 / wymeldowanie ok. 5:30 (uzgodnić)</td></tr>
+              <tr><th>Pokoje</th><td>do uzupełnienia</td></tr>
+              <tr><th>Śniadanie</th><td>w cenie (test)</td></tr>
+              <tr><th>Parking</th><td>dla 1 samochodu (test)</td></tr>
+              <tr><th>Lotnisko</th><td>transfer własnym autem, ok. 15 min</td></tr>
+              <tr><th>Cena</th><td>ok. 200 zł/os (test)</td></tr>
+              <tr><th>Bezpłatne odwołanie</th><td>do 10.01.2027 (test)</td></tr>
+              <tr><th>Rezerwacja</th><td><a href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">link do oferty ↗</a></td></tr>
+            </tbody></table>
+          </div>
+          </div>
+        </td>
+      </tr>
+      <tr id="va-d5" class="det">
+        <td colspan="13">
+          <div class="det-in">
+          <div class="dh">Vista Alegre · Dzień 5 – 18.01 (pon): Powrót <span class="badge plan">plan</span></div>
+          <table class="tl">
+            <tbody><tr><th>Godzina</th><th></th><th>Aktywność</th><th>Czas / odległość</th></tr>
+            <tr class="t-x"><td class="t-h">5:30</td><td class="t-i">🛏</td><td>Wymeldowanie (wcześniejsze – uzgodnić z hotelem)</td><td class="t-d"></td></tr>
+            <tr class="t-drive"><td class="t-h">5:45</td><td class="t-i">🚗</td><td>Przejazd na lotnisko Alicante</td><td class="t-d">ok. 15 min</td></tr>
+            <tr class="t-drive"><td class="t-h">6:00</td><td class="t-i">🚗</td><td>Zwrot auta Wiber (biuro w Torrellano, shuttle na lotnisko) – 6:00 to poza zwykłymi godzinami biura 7:00–23:00, sprawdzić warunki; odprawa</td><td class="t-d">ok. 1 h</td></tr>
+            <tr class="t-x"><td class="t-h">7:45</td><td class="t-i">✈</td><td>Wylot Alicante → Warszawa · Ryanair FR 6072 (przylot 11:05)</td><td class="t-d">3 h 20 min</td></tr>
+          </tbody></table>
+          </div>
+        </td>
+      </tr>
 
       <!-- BRASZOW -->
 
@@ -1107,7 +1367,7 @@ tr.pinned > td.city {
 
         <td class="number">12</td>
 
-        <td class="number"><span class="kid">6</span></td>
+        <td class="number"><span class="kid">5</span></td>
 
         <td class="team">
 
@@ -1133,7 +1393,7 @@ tr.pinned > td.city {
 
           <div class="team-group">
             <strong>Sobotta:</strong>
-            Ania, <span class="kid">Hania</span>
+            Ania
           </div>
 
           <div class="team-group">
@@ -1205,7 +1465,7 @@ tr.pinned > td.city {
           <div class="dh">Braszów · Auto 2 – Expedicar</div>
           <table class="hotel-tab car-tab">
             <tbody><tr><th>Kierowca</th><td><strong>Paweł</strong></td></tr>
-            <tr><th>Pasażerowie</th><td>Joanna, Wiktor, Ania, Hania</td></tr>
+            <tr><th>Pasażerowie</th><td>Joanna, Wiktor, Ania</td></tr>
           </tbody></table>
           </div>
         </td>
@@ -1411,6 +1671,37 @@ tr.pinned > td.city {
         </td>
       </tr>
 
+      <!-- VICTORIA PARK -->
+
+      <tr>
+        <td class="date">01.05.2027</td>
+
+        <td class="city">Londyn
+          <div class="country">Anglia</div>
+          <div class="race">Victoria Park Half Marathon</div>
+        </td>
+
+        <td class="link">
+          <a href="https://www.runthrough.co.uk/event/victoria-park-half-marathon-10k-5k-may-2027" target="_blank" rel="noopener noreferrer">
+            Link ↗
+          </a>
+        </td>
+
+        <td class="pending">☐</td>
+
+        <td class="number">—</td>
+        <td class="number">—</td>
+        <td>—</td>
+
+        <td class="transport">—</td>
+        <td class="transport">—</td>
+        <td class="transport">—</td>
+        <td class="transport">—</td>
+
+        <td class="vacation">—</td>
+        <td>—</td>
+      </tr>
+
       <!-- DUBLIN -->
 
       <tr>
@@ -1441,6 +1732,33 @@ tr.pinned > td.city {
         <td>—</td>
       </tr>
 
+      <!-- HAJNOWKA -->
+
+      <tr>
+        <td class="date">22.05.2027</td>
+
+        <td class="city">Białowieża
+          <div class="country">Polska</div>
+          <div class="race">Półmaraton Hajnowski</div>
+        </td>
+
+        <td class="link">—</td>
+
+        <td class="pending">☐</td>
+
+        <td class="number">—</td>
+        <td class="number">—</td>
+        <td>—</td>
+
+        <td class="transport">—</td>
+        <td class="transport">—</td>
+        <td class="transport">—</td>
+        <td class="transport">—</td>
+
+        <td class="vacation">—</td>
+        <td>—</td>
+      </tr>
+
       <!-- ABERDEEN -->
 
       <tr>
@@ -1452,6 +1770,37 @@ tr.pinned > td.city {
 
         <td class="link">
           <a href="https://aberdeenmarathon.org/" target="_blank" rel="noopener noreferrer">
+            Link ↗
+          </a>
+        </td>
+
+        <td class="pending">☐</td>
+
+        <td class="number">—</td>
+        <td class="number">—</td>
+        <td>—</td>
+
+        <td class="transport">—</td>
+        <td class="transport">—</td>
+        <td class="transport">—</td>
+        <td class="transport">—</td>
+
+        <td class="vacation">—</td>
+        <td>—</td>
+      </tr>
+
+      <!-- TURKU -->
+
+      <tr>
+        <td class="date">21.08.2027</td>
+
+        <td class="city">Turku
+          <div class="country">Finlandia</div>
+          <div class="race">Paavo Nurmi Marathon</div>
+        </td>
+
+        <td class="link">
+          <a href="https://juoksuaika.fi/en/paavo-nurmi-marathon/" target="_blank" rel="noopener noreferrer">
             Link ↗
           </a>
         </td>
